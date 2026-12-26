@@ -28,7 +28,7 @@ license: MIT
 icon: icon.svg
 grade: stable
 confinement: strict
-base: core26
+base: core24
 adopt-info: qt-headless-sdk-tak
 platforms:
   amd64:
