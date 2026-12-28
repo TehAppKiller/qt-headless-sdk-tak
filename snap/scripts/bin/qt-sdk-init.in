@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-SDK_ROOT="$( cd -- "$(dirname "$0")/.." ; pwd -P )" # SDK root is this script parent directory
+SDK_ROOT="$( cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." ; pwd -P )" # SDK root is this script parent directory
 
 # Method to add a path to an environment variable
 # - var_name: environment variable name
