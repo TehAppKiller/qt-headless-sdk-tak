@@ -19,10 +19,6 @@ add_library_path() {
 
 # Add all the library paths
 for arch in @ARCH_TRIPLETS@; do
-	add_library_path CMAKE_PREFIX_PATH "$SDK_ROOT/usr/lib/$arch/cmake/Qt6" # /!\ CMAKE_PREFIX_PATH is ignored by CMAKE plugin
-    add_library_path CMAKE_FIND_ROOT_PATH "$SDK_ROOT" # /!\ CMAKE_FIND_ROOT_PATH is ignored by CMAKE plugin
-	add_library_path PKG_CONFIG_PATH "$SDK_ROOT/usr/lib/$arch/pkgconfig"
+	add_library_path CMAKE_PREFIX_PATH "$SDK_ROOT/usr" # /!\ CMAKE_PREFIX_PATH var is ignored as overriden by CMAKE plugin (Snapcraft 9.3) ; Pass `$SDK_ROOT/usr` -DCMAKE_PREFIX_PATH as a workaround ; https://github.com/canonical/snapcraft/issues/6664
+    add_library_path PKG_CONFIG_PATH "$SDK_ROOT/usr/lib/$arch/pkgconfig"
 done
-
-# Command-chain
-#exec "$@" # Not a command-chain ; use "source qt-sdk-init" in snaps using the sdk
